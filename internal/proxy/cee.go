@@ -850,7 +850,7 @@ type ceeAdmitOptions struct {
 }
 
 func ceeAdmit(ctx context.Context, opts ceeAdmitOptions) ceeResult {
-	identity := newCEEIdentity(opts.IdentityConfig, opts.Agent, opts.ClientIP, opts.ActorAuth)
+	identity := newCEEIdentity(opts.IdentityConfig, opts.Agent, ceeClientFor(opts.TargetURL, opts.ClientIP), opts.ActorAuth)
 	sessionKey := identity.Key()
 	outbound, bodyFragmentPayloads, keyPayload := opts.Outbound, opts.BodyFragmentPayloads, opts.KeyPayload
 	pathPayload := opts.PathPayload

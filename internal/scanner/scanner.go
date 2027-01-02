@@ -952,6 +952,8 @@ func newWithOptionsAndWindowBudget(cfg *config.Config, opts Options, windowBudge
 		}
 	}
 
+	s.envSecrets, s.fileSecrets = withReversed(s.envSecrets), withReversed(s.fileSecrets)
+
 	// Build partial-match windows across both known-value lists together, so a
 	// stem shared by an env secret and a file secret is excluded from both.
 	knownSecretWindows, err := buildKnownValueWindows(windowBudget, s.envSecrets, s.fileSecrets)

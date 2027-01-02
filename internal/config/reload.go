@@ -137,6 +137,8 @@ func (r *Reloader) Start(ctx context.Context) error {
 	// watcher/channel state.
 	r.readyOnce.Do(func() { close(r.ready) })
 
+	secretsChanged := watchSecretsFile(ctx, r.done, watchPath)
+
 	// Debounce: editors may fire multiple events in quick succession.
 	var debounce <-chan time.Time
 
@@ -161,6 +163,8 @@ func (r *Reloader) Start(ctx context.Context) error {
 		case <-debounce:
 			r.tryReload(ReloadTriggerFile)
 			debounce = nil
+		case <-secretsChanged:
+			r.tryReload(ReloadTriggerFile)
 		case <-sigCh:
 			r.tryReload(ReloadTriggerSignal)
 		case _, ok := <-watcher.Errors:
